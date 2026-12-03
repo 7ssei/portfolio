@@ -1,0 +1,26 @@
+iteration,layout,panels,height_m,material,mass_kg
+1 yield only,Pratt,4,3.00,Aluminum 6061-T6,16.92
+2-3 layout x panels,Pratt,4,2.50,Aluminum 6061-T6,59.6
+2-3 layout x panels,Pratt,6,2.00,Aluminum 6061-T6,51.36
+2-3 layout x panels,Pratt,8,2.00,Aluminum 6061-T6,58.72
+2-3 layout x panels,Pratt,10,2.00,Aluminum 6061-T6,57.87
+2-3 layout x panels,Pratt,12,2.00,Aluminum 6061-T6,73.37
+2-3 layout x panels,Howe,4,2.50,Aluminum 6061-T6,70.25
+2-3 layout x panels,Howe,6,2.00,Aluminum 6061-T6,68.01
+2-3 layout x panels,Howe,8,2.00,Aluminum 6061-T6,73.05
+2-3 layout x panels,Howe,10,2.00,Aluminum 6061-T6,75.01
+2-3 layout x panels,Howe,12,2.00,Aluminum 6061-T6,81.94
+2-3 layout x panels,Warren,4,2.00,Aluminum 6061-T6,60.23
+2-3 layout x panels,Warren,6,2.00,Aluminum 6061-T6,53.68
+2-3 layout x panels,Warren,8,2.00,Aluminum 6061-T6,63.06
+2-3 layout x panels,Warren,10,2.00,Aluminum 6061-T6,67.98
+2-3 layout x panels,Warren,12,2.00,Aluminum 6061-T6,79.91
+2-3 layout x panels,Parker,4,2.25-2.50,Aluminum 6061-T6,54.49
+2-3 layout x panels,Parker,6,2.00-2.50,Aluminum 6061-T6,47.37
+2-3 layout x panels,Parker,8,2.00-2.25,Aluminum 6061-T6,55.35
+2-3 layout x panels,Parker,10,2.00-2.25,Aluminum 6061-T6,55.13
+2-3 layout x panels,Parker,12,2.00-2.25,Aluminum 6061-T6,62.36
+4 material,Parker,6,2.00-2.50,Aluminum 6061-T6,47.37
+4 material,Parker,6,2.25-2.75,Structural steel,95.66
+4 material,Parker,6,2.00-2.50,Fiberglass,46.53
+5 stock sizes,Parker,6,2.00-2.50,Aluminum 6061-T6,51.6
