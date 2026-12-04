@@ -9,6 +9,7 @@ technologies:
   - Unit-load Method
   - Autodesk Fusion
   - Google Sheets
+  - Goodnotes
 featured: true
 image: /assets/images/truss-final.png
 imagealt: Side view of the final Parker truss bridge, with a top chord rising from 2.0 m at the ends to 2.5 m at midspan and members color-coded by tension and compression.
