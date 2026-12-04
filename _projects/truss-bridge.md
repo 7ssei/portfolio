@@ -94,7 +94,7 @@ I treated the bridge as an optimization problem, finding the lightest pair of tr
 
 **Design variables:**
 - Truss layout (Pratt, Howe, Warren, or Parker)
-- Number of panels (4-12, even)
+- Number of panels (4–12, even)
 - Truss height, or for the Parker, the height profile from the ends to the midspan
 - Material
 - Cross-section of each member group
@@ -227,7 +227,7 @@ The bridge meets the deflection limit with about 31% to spare. Most of the defle
 
 The compression tubes (top chord and end posts) make up about 76% of the total mass, even though they carry forces similar to the tension rods. This is the cost of resisting buckling, and it is why the design effort focused on keeping compression members short.
 
-**Self-weight:** The brief requires the trusses' own weight to be included in the final check. Each truss weighs 0.253 kN, about 1.7% of the pedestrian load it carries. Because every result in this analysis scales linearly with load, I added the self-weight to the applied load and scaled the forces, stresses, and deflection accordingly. Every requirement is still met: the midspan deflection rises to 17.62 mm, the minimum buckling factor of safety becomes 2.49, and the diagonals become the governing members at FS<sub>Y</sub> = 2.003. Treating the self-weight as evenly distributed is slightly conservative, since the heaviest members, the end posts, sit near the supports, where their weight has the least effect, though it slightly underestimates the compression in the middle verticals, which carry the top chord's weight; they still have FS<sub>b</sub> above 4.
+**Self-weight:** The brief requires the trusses' own weight to be included in the final check. Each truss weighs 0.253 kN, about 1.7% of the pedestrian load it carries. Because every result in this analysis scales linearly with load, I added the self-weight to the applied load and scaled the forces, stresses, and deflection accordingly. Every requirement is still met: the midspan deflection rises to 17.62 mm, the minimum buckling factor of safety becomes 2.49, and the diagonals become the governing members at FS<sub>Y</sub> = 2.003. Treating the self-weight as evenly distributed is slightly conservative for most members, since the heaviest members, the end posts, sit near the supports, where their weight has the least effect. The exception is the middle verticals, which carry the top chord's weight and so see slightly more compression than this estimate; they still have FSb above 4.
 
 ## Recommendations and Next Steps
 ## References
