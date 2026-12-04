@@ -6,7 +6,7 @@ technologies:
   - Python
   - Truss Analysis
   - Euler Buckling
-  - Unit-load Method
+  - Unit-Load Method
   - Autodesk Fusion
   - Google Sheets
   - Goodnotes
@@ -63,7 +63,7 @@ There are dozens of historical truss forms to choose from (the HAER catalog list
 When placed under the described pedestrian load, the bridge sags like a beam, so the top chord is always in compression and the bottom chord in tension. As such, the layouts differ in how the web members (diagonals and verticals) carry the load between them. Each candidate was redrawn at this bridge's geometry, using sketches from the HAER catalog and chapter 6 of the F. P. Beer textbook as references [1, Fig. 6.4], [2].
 
 ![Pratt, Howe, Warren, and Parker trusses with members colored by tension and compression]({{'/assets/images/truss-sketches.jpg' | relative_url}})
-*Figure 1. Candidate truss layouts at this bridge's geometry (12 m span, 6 panels of 2 m, the optimal dimensions can be found in Design Iterations.). Blue = tension, Red = compression, dashed = zero-force.*
+*Figure 1. Candidate truss layouts at this bridge's geometry (12 m span, 6 panels of 2 m, the optimum found in Design Iterations). Blue = tension, Red = compression, dashed = zero-force.*
 
 **Layout Analysis:**
 
@@ -88,20 +88,20 @@ I treated the bridge as an optimization problem, finding the lightest pair of tr
 **Constraints:**
 - Factor of safety at least 2.0 against yielding in every member, and against buckling in every compression member
 - Midspan deflection of no more than 25 mm
-- Truss Height between 2.0 and 3.0 m
+- Truss height between 2.0 and 3.0 m
 - A rigid, statically determinate, symmetric truss of straight, pin-jointed members
 - Self-weight included in the final check
 
 **Design variables:**
 - Truss layout (Pratt, Howe, Warren, or Parker)
-- Number of panels (4 to 12)
-- Truss Height, or for the Parker, the height profile from the ends to the midspan
+- Number of panels (4-12, even)
+- Truss height, or for the Parker, the height profile from the ends to the midspan
 - Material
 - Cross-section of each member group
 
-For any combination of these variables, the analysis follows the same procedure. First, find member forces via the method of joints. Then size each member group with the lightest section that passes both the yield and buckling checks. Add the self weight of each member to the joint loads, recomputing the forces until the chosen sizes stop changing. Finally, find the midspan deflection with the unit-load method; if it exceeds 25 mm, upsize the group whose enlargement reduces deflection most per kilogram, and repeat the check.
+For any combination of these variables, the analysis follows the same procedure. First, find member forces via the method of joints. Then size each member group with the lightest section that passes both the yield and buckling checks. Add the self-weight of each member to the joint loads, recomputing the forces until the chosen sizes stop changing. Finally, find the midspan deflection with the unit-load method; if it exceeds 25 mm, upsize the group whose enlargement reduces deflection most per kilogram, and repeat the check.
 
-Because this sequence had to be repeated for hundreds of combinations, I ran the comparisons with a parametric script, then verified the final design independently by hand in a spreadsheet, which is presented in [Detailed Analysis](#detailed-analysis).
+Because this sequence had to be repeated for hundreds of combinations, I ran the comparisons with a parametric Python script ([truss_design.py]({{ '/assets/code/truss_design.py' | relative_url }})), then verified the final design independently by hand in a spreadsheet, which is presented in [Detailed Analysis](#detailed-analysis).
 
 
 ## Design Iterations
@@ -179,7 +179,7 @@ The remaining member forces follow from joints L2 and U3, and from the symmetry 
 
 ### Stress, Buckling, and Section Selection
 
-**Material:** I chose aluminum alloy 6061-T6 (E = 70 GPa, σ<sub>Y</sub> = 240 MPa, ρ = 2710 kg/m³) [1, Appendix]. It is light, resists corrosion in an outdoor setting, and is widely stocked as both round tube and solid rod, so every member could be sized from standard 6061-T6 stock (extruded tube to ASTM B221) that can be ordered off the shelf [3].
+**Material:** I chose aluminum alloy 6061-T6 (E = 70 GPa, σ<sub>Y</sub> = 240 MPa, ρ = 2710 kg/m³) [1, Appendix C]. It is light, resists corrosion in an outdoor setting, and is widely stocked as both round tube and solid rod, so every member could be sized from standard 6061-T6 stock (extruded tube to ASTM B221) that can be ordered off the shelf [3].
 
 **Failure checks:** Each member has to survive two possible failure modes with a factor of safety of at least 2.0. Every member must avoid yielding, and members in compression must also avoid buckling. Because every joint is pinned, each member's effective buckling length is simply its own length:
 
@@ -193,13 +193,13 @@ $$FS_Y = \frac{\sigma_Y A}{|F|} \geq 2 \qquad\qquad P_{cr} = \frac{\pi^2 E I}{L^
 |---|---|---|---|---|---|
 | Top chord | 2.00" OD × 0.125" tube | 475.0 | 9.070 (C) | 12.57 | **2.54** |
 | End posts | 2.50" OD × 0.125" tube | 601.7 | 8.839 (C) | 16.34 | **2.68** |
-| Verticals | 0.75" OD × 0.065" tube | 90.2 | 2.500 (T) | 8.66 | 3.39 |
+| Verticals | 1.00" OD × 0.035" tube | 68.5 | 2.500 (T) | 6.57 | 5.06 |
 | Bottom chord | 0.4375" diameter rod | 97.0 | 8.889 (T) | **2.62** | — |
 | Diagonals | 0.25" diameter rod | 31.7 | 3.732 (T) | **2.04** | — |
 
 *OD = outer diameter. Bold values mark the check that governs each group.*
 
-The next lighter stock size fails in every group: a 1.75" × 0.125" top chord buckles at FS<sub>b</sub> = 1.65, 2.25" × 0.125" end posts at FS<sub>b</sub> = 1.92, a 3/8" bottom chord yields at FS<sub>Y</sub> = 1.92, and 3/16" diagonals at FS<sub>Y</sub> = 1.15. The verticals already use one of the smallest available tubes. The table also shows the central tradeoff of the design: the compression members are stressed far below their yield strength, yet they are the heaviest members in the bridge, because buckling, not strength, determines their size.
+The next lighter stock size fails in every group: a 1.75" × 0.125" top chord buckles at FS<sub>b</sub> = 1.65, 2.25" × 0.125" end posts at FS<sub>b</sub> = 1.92, a 3/8" bottom chord yields at FS<sub>Y</sub> = 1.92, and 3/16" diagonals at FS<sub>Y</sub> = 1.15. For the verticals, a 0.75" × 0.035" tube passes under the pedestrian load alone, but once the weight of the top chord is included, U2L2 buckles at FS<sub>b</sub> = 1.70. The table also shows the central tradeoff of the design: the compression members are stressed far below their yield strength, yet they are the heaviest members in the bridge, because buckling, not strength, determines their size.
 
 ### Deflection (Unit-Load Method)
 
@@ -209,7 +209,7 @@ $$\Delta = \sum_i \frac{F_i\, f_i\, L_i}{A_i\, E}$$
 
 where $F_i$ are the member forces under the real pedestrian load. Each term is the stretch or shortening of one member, $F_i L_i / (A_i E)$, weighted by $f_i$, which measures how strongly that member's change in length moves the midspan joint.
 
-$$\Delta = 17.24\ \text{mm} \;<\; 25\ \text{mm}$$
+$$\Delta = 17.33\ \text{mm} \;<\; 25\ \text{mm}$$
 
 The bridge meets the deflection limit with about 31% to spare. Most of the deflection comes from the bottom chord and the end diagonals, which are slender rods carrying substantial tension; the stiff compression tubes contribute comparatively little.
 
@@ -220,14 +220,14 @@ The bridge meets the deflection limit with about 31% to spare. Most of the defle
 | Bottom chord | 6 | 3.15 |
 | Top chord | 4 | 10.38 |
 | End posts | 2 | 9.22 |
-| Verticals | 5 | 2.69 |
+| Verticals | 5 | 2.04 |
 | Diagonals | 4 | 1.00 |
-| **One truss** | 21 | **26.45** |
-| **Both trusses** | 42 | **52.90** |
+| **One truss** | 21 | **25.80** |
+| **Both trusses** | 42 | **51.60** |
 
-The compression tubes (top chord and end posts) make up about 74% of the total mass, even though they carry forces similar to the tension rods. This is the cost of resisting buckling, and it is why the design effort focused on keeping compression members short.
+The compression tubes (top chord and end posts) make up about 76% of the total mass, even though they carry forces similar to the tension rods. This is the cost of resisting buckling, and it is why the design effort focused on keeping compression members short.
 
-**Self-weight:** The brief requires the trusses' own weight to be included in the final check. Each truss weighs 0.259 kN, about 1.7% of the pedestrian load it carries. Because every result in this analysis scales linearly with load, I added the self-weight to the applied load and scaled the forces, stresses, and deflection accordingly. Every requirement is still met: the midspan deflection rises to 17.53 mm, the minimum buckling factor of safety becomes 2.49, and the diagonals become the governing members at FS<sub>Y</sub> = 2.002. Treating the self-weight as evenly distributed is slightly conservative, since the heaviest members, the end posts, sit near the supports, where their weight has the least effect.
+**Self-weight:** The brief requires the trusses' own weight to be included in the final check. Each truss weighs 0.253 kN, about 1.7% of the pedestrian load it carries. Because every result in this analysis scales linearly with load, I added the self-weight to the applied load and scaled the forces, stresses, and deflection accordingly. Every requirement is still met: the midspan deflection rises to 17.62 mm, the minimum buckling factor of safety becomes 2.49, and the diagonals become the governing members at FS<sub>Y</sub> = 2.003. Treating the self-weight as evenly distributed is slightly conservative, since the heaviest members, the end posts, sit near the supports, where their weight has the least effect, though it slightly underestimates the compression in the middle verticals, which carry the top chord's weight; they still have FS<sub>b</sub> above 4.
 
 ## Recommendations and Next Steps
 ## References
