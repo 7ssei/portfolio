@@ -105,6 +105,59 @@ Because this sequence had to be repeated for hundreds of combinations, I ran the
 
 
 ## Design Iterations
+
+It took me five iterations to reach the final design. Each one considered a new requirement or real-world constraint left out by the previous, and each was run with the parametric script described in [Design Approach](#design-approach).
+
+### Iteration 1: Strength Only
+
+As a baseline, I sized a Pratt truss for just yielding, ignoring buckling. The lightest result was a 4-panel truss at the full 3.0 m height, weighing only 16.9 kg. It was unusable, though it appeared to be efficient. With only enough area to avoid yielding, its compression members were far too slender; the top chord would buckle at about a tenth of its design load, and the end posts, which came out as thin solid rods, would buckle almost immediately. Every later iteration checks buckling in every compression member.
+ 
+### Iterations 2–3: Layout and Panel Count
+ 
+With buckling, self-weight, and the deflection limit all included, I sized each of the four candidate layouts at 4, 6, 8, 10, and 12 panels, searching the allowed heights for the lightest passing design in each case. For this comparison, members were chosen from a catalog of common tube and rod sizes in aluminum 6061-T6.
+ 
+| Panels | Pratt (kg) | Howe (kg) | Warren (kg) | Parker (kg) |
+|---|---|---|---|---|
+| 4 | 59.6 | 70.3 | 60.2 | 54.5 |
+| 6 | 51.4 | 68.0 | 53.7 | **47.4** |
+| 8 | 58.7 | 73.1 | 63.1 | 55.3 |
+| 10 | 57.9 | 75.0 | 68.0 | 55.1 |
+| 12 | 73.4 | 81.9 | 79.9 | 62.4 |
+ 
+![Mass of both trusses versus number of panels for the Pratt, Howe, Warren, and Parker layouts]({{ '/assets/images/mass_vs_panels.png' | relative_url }})
+*Figure 2. Mass of the lightest passing design for each layout and panel count.*
+ 
+A few results from this process stand out. First, the ranking from [Concept Selection](#concept-selection) holds at every panel count, where the Parker is always the lightest and the Howe, which puts its long diagonals in compression, is always the heaviest. Second, six panels is the lightest choice for every layout. With fewer panels, the compression members become long, and since buckling strength falls with the square of length, they need much heavier tubes. With more panels, the members are shorter, but the added members and joints outweigh the savings.
+ 
+Finally, the search favored shallow trusses, primarily as a result of a tradeoff in choosing the height. On one hand, a deeper truss carries smaller chord forces, since the force in each chord roughly scales with the inverse of the depth. On the other, a deeper truss has longer verticals and diagonals, and since buckling strength decreases with the square of the length, those members need more mass to remain stable. For the parallel-chord layouts, the second effect dominated, and at 6 or more panels, the lightest designs sat at the 2.0 m minimum height. The Parker balances this tradeoff by staying 2.0 m deep at the ends, where the bending moment is small, and rising to 2.5 m at midspan, where it is largest.
+ 
+### Iteration 4: Material
+ 
+Keeping the 6-panel Parker, I compared four materials:
+ 
+| Material | Mass (kg) | Result |
+|---|---|---|
+| Aluminum 6061-T6 | 47.4 | Passes |
+| Structural steel | 95.7 | Passes, twice as heavy |
+| Fiberglass | 46.5 | Passes, 2% lighter |
+| Polycarbonate | — | No size passes |
+ 
+Steel is about three times as stiff as aluminum, but also about three times as dense, so it gains nothing on buckling per kilogram, and because its yield strength is barely higher than aluminum's, its tension members end up nearly three times heavier. Polycarbonate is so flexible (E = 2.4 GPa) that no tube in the catalog could keep the compression members from buckling. Fiberglass came out slightly lighter than aluminum, but I kept aluminum for two main reasons. It's stocked off the shelf as both tube and rod, and it yields before it breaks, giving visible warning of overload, whereas fiberglass fails suddenly. Overall, I concluded that aluminum's superior availability and inherent safety justified a 2% increase in weight.
+ 
+### Iteration 5: Stock Sizes
+ 
+The catalog used so far included several tube sizes that are not actually sold in 6061-T6. For the final design, I re-sized every group from a supplier's stock list [3], again choosing the lightest size that passed every check:
+ 
+| Group | Catalog size (Iterations 2–4) | Stock size (final) |
+|---|---|---|
+| Top chord | 2.25" × 0.083" tube | 2.00" × 0.125" tube |
+| End posts | 2.50" × 0.120" tube | 2.50" × 0.125" tube |
+| Verticals | 0.75" × 0.065" tube | 1.00" × 0.035" tube |
+| Bottom chord | 0.4375" rod | 0.4375" rod |
+| Diagonals | 0.25" rod | 0.25" rod |
+ 
+The mass rose from 47.4 kg to 51.6 kg, about 9%, which is the cost of building from sizes that can actually be ordered. The final truss deflects 17.6 mm under load including self-weight, with minimum factors of safety of 2.49 against buckling and 2.00 against yielding. This design is verified by hand in the [Detailed Analysis](#detailed-analysis) section.
+
 ## Final Design
 ## Detailed Analysis
 All calculations are linked in the spreadsheet: [Truss-Bridge-Static-Analysis.xlsx]({{ '/assets/Truss-Bridge-Static-Analysis.xlsx' | relative_url }}).
@@ -112,14 +165,14 @@ All calculations are linked in the spreadsheet: [Truss-Bridge-Static-Analysis.xl
 ### Free-body Diagrams
 
 ![Free-body diagram of the full truss]({{ '/assets/images/fbd-truss.jpg' | relative_url }})
-*Figure 2. Free-body diagram of one truss, with supports replaced by reactions.*
+*Figure 3. Free-body diagram of one truss, with supports replaced by reactions.*
 
 ![Free-body diagrams of joints L0, L1, and U1]({{ '/assets/images/fbd-joints.jpg' | relative_url }})
-*Figure 3. Joint free-body diagrams, with all member forces assumed tensile.*
+*Figure 4. Joint free-body diagrams, with all member forces assumed tensile.*
 
 ### Support Reactions
 
-From the free-body diagram in Figure 2, the 15 kN pedestrian load on each truss is applied as joint loads: 2.5 kN at L1–L5 and 1.25 kN at the end joints L0 and L6:
+From the free-body diagram in Figure 3, the 15 kN pedestrian load on each truss is applied as joint loads: 2.5 kN at L1–L5 and 1.25 kN at the end joints L0 and L6:
 
 $$\sum F_x = 0: \quad A_x = 0$$
 
@@ -131,7 +184,7 @@ As expected for a symmetric truss under symmetric loading, the two vertical reac
 
 ### Member Forces
 
-With the reactions known, I worked through the truss joint by joint using the free-body diagrams in Figure 3. I assumed every member was in tension, such that a negative result indicates compression. The direction of each force follows from the joint coordinates; the top-chord member U1U2, for example, rises 0.25 m over its 2 m length.
+With the reactions known, I worked through the truss joint by joint using the free-body diagrams in Figure 4. I assumed every member was in tension, such that a negative result indicates compression. The direction of each force follows from the joint coordinates; the top-chord member U1U2, for example, rises 0.25 m over its 2 m length.
 
 **Joint L0:** Starting at the support, where only two unknown member forces meet:
 
@@ -227,7 +280,7 @@ The bridge meets the deflection limit with about 31% to spare. Most of the defle
 
 The compression tubes (top chord and end posts) make up about 76% of the total mass, even though they carry forces similar to the tension rods. This is the cost of resisting buckling, and it is why the design effort focused on keeping compression members short.
 
-**Self-weight:** The brief requires the trusses' own weight to be included in the final check. Each truss weighs 0.253 kN, about 1.7% of the pedestrian load it carries. Because every result in this analysis scales linearly with load, I added the self-weight to the applied load and scaled the forces, stresses, and deflection accordingly. Every requirement is still met: the midspan deflection rises to 17.62 mm, the minimum buckling factor of safety becomes 2.49, and the diagonals become the governing members at FS<sub>Y</sub> = 2.003. Treating the self-weight as evenly distributed is slightly conservative for most members, since the heaviest members, the end posts, sit near the supports, where their weight has the least effect. The exception is the middle verticals, which carry the top chord's weight and so see slightly more compression than this estimate; they still have FSb above 4.
+**Self-weight:** The brief requires the trusses' own weight to be included in the final check. Each truss weighs 0.253 kN, about 1.7% of the pedestrian load it carries. Because every result in this analysis scales linearly with load, I added the self-weight to the applied load and scaled the forces, stresses, and deflection accordingly. Every requirement is still met: the midspan deflection rises to 17.62 mm, the minimum buckling factor of safety becomes 2.49, and the diagonals become the governing members at FS<sub>Y</sub> = 2.003. Treating the self-weight as evenly distributed is slightly conservative for most members, since the heaviest members, the end posts, sit near the supports, where their weight has the least effect. The exception is the middle verticals, which carry the top chord's weight and so see slightly more compression than this estimate; they still have FS<sub>b</sub> above 4.
 
 ## Recommendations and Next Steps
 ## References
