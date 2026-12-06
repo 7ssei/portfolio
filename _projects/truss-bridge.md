@@ -345,4 +345,4 @@ This design considers many factors in sizing the trusses, but several steps rema
 
 ## Acknowledgements
 
-Thank you to the ENGRD 2020 course staff for the project framework and the analysis methods it builds on. My use of GitHub's Markdown formatting (including MathJax for equation writing) was made possible by several online guides [4],[5]. I verified every result used in the final design by hand using Google Sheets. The spreadsheet is linked in [Detailed Analysis](#detailed-analysis).
+Thank you to the ENGRD 2020 course staff for the project framework and the analysis methods it builds on. My use of GitHub's Markdown formatting (including MathJax for equation writing) was made possible by several online guides [4], [5]. I verified every result used in the final design by hand using Google Sheets. The spreadsheet is linked in [Detailed Analysis](#detailed-analysis).
