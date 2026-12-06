@@ -28,6 +28,19 @@ MathJax = {
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-svg.js"></script>
 
 ## Executive Summary
+
+I designed a 12 m pedestrian truss bridge to carry a 30 kN crowd load with minimum weight. After comparing four truss layouts, five panel counts, a range of heights, and four materials with a parametric Python script, I selected a 6-panel Parker truss made with aluminum 6061-T6, built entirely from stock tube and rod sizes. Each truss rises from 2.0 m at the ends to 2.5 m at midspan, following the bending moment. They are deepest where the moment is largest, reducing the chord forces, and shallow at the ends, keeping the end members short.
+
+| Result | Value |
+|---|---|
+| Mass of both trusses | 51.6 kg |
+| Midspan deflection (with self-weight) | 17.6 mm (limit 25 mm) |
+| Minimum factor of safety, buckling | 2.49 (top chord) |
+| Minimum factor of safety, yield | 2.003 (diagonals) |
+| Load-to-weight ratio | about 59 : 1 |
+
+Every result from the script was verified independently by hand in a spreadsheet, and the mass was confirmed a third time with a 3D model in Autodesk Fusion.
+
 ## Design Objectives and Requirements
 
 A lightweight pedestrian bridge over a 12 m gorge in Ithaca, using the least material while carrying people safely.
@@ -47,7 +60,7 @@ A lightweight pedestrian bridge over a 12 m gorge in Ithaca, using the least mat
 | Self-weight | Included for all truss members |
 
 **Design assumptions** (my choices where the brief was open):
-- Through truss: the deck hangs from the bottom-chord joints, so each truss gets 15 kN as joint loads.
+- Through truss: the deck hangs from the bottom-chord joints, so each truss gets 15 kN as joint loads, divided by tributary length (2.5 kN at interior joints, 1.25 kN at the end joints).
 - Each member's weight is split equally between its two end joints.
 - Ideal pins, so the effective buckling length equals the member length.
 - Compression members are round tubes, and tension members are solid round rods.
@@ -101,7 +114,7 @@ I treated the bridge as an optimization problem, finding the lightest pair of tr
 
 For any combination of these variables, the analysis follows the same procedure. First, find member forces via the method of joints. Then size each member group with the lightest section that passes both the yield and buckling checks. Add the self-weight of each member to the joint loads, recomputing the forces until the chosen sizes stop changing. Finally, find the midspan deflection with the unit-load method; if it exceeds 25 mm, upsize the group whose enlargement reduces deflection most per kilogram, and repeat the check.
 
-Because this sequence had to be repeated for hundreds of combinations, I ran the comparisons with a parametric Python script ([truss_design.py]({{ '/assets/code/truss_design.py' | relative_url }})), then verified the final design independently by hand in a spreadsheet, which is presented in [Detailed Analysis](#detailed-analysis).
+Because this sequence had to be repeated for nearly two hundred combinations, I ran the comparisons with a parametric Python script ([truss_design.py]({{ '/assets/code/truss_design.py' | relative_url }})), then verified the final design independently by hand in a spreadsheet, which is presented in [Detailed Analysis](#detailed-analysis).
 
 
 ## Design Iterations
@@ -156,23 +169,54 @@ The catalog used so far included several tube sizes that are not actually sold i
 | Bottom chord | 0.4375" rod | 0.4375" rod |
 | Diagonals | 0.25" rod | 0.25" rod |
  
-The mass rose from 47.4 kg to 51.6 kg, about 9%, which is the cost of building from sizes that can actually be ordered. The final truss deflects 17.6 mm under load including self-weight, with minimum factors of safety of 2.49 against buckling and 2.00 against yielding. This design is verified by hand in the [Detailed Analysis](#detailed-analysis) section.
+The mass rose from 47.4 kg to 51.6 kg, about 9%, which is the cost of building from sizes that can actually be ordered. The final truss deflects 17.6 mm under load including self-weight, with minimum factors of safety of 2.49 against buckling and 2.003 against yielding. This design is verified by hand in the [Detailed Analysis](#detailed-analysis) section.
 
 ## Final Design
+
+![Side view of the final Parker truss, with compression members in red and tension members in blue]({{ '/assets/images/truss-final.png' | relative_url }})
+*Figure 3. The final design, modeled in Autodesk Fusion. Red = compression, blue = tension. Tube and rod diameters are drawn to scale.*
+
+The final bridge consists of two identical Parker trusses spaced 2.0 m apart. Each spans 12 m in six 2 m panels, with the top chord rising from 2.0 m at the end joints U1 and U5, to 2.25 m at U2 and U4, and 2.5 m at midspan (U3). The 15 kN pedestrian load on each truss reaches it through the bottom-chord joints, divided by the tributary length (the length of deck each joint supports: half a panel on either side), resulting in 2.5 kN at each interior joint and 1.25 kN at each end joint. The truss rests on a pin at L0 and a roller at L6.
+
+**Member schedule (one truss):**
+
+| Mark | Members | Section | Qty | Length c–c (m) | Mass (kg) |
+|---|---|---|---|---|---|
+| TC | U1U2–U4U5 | 2.00" OD × 0.125" tube | 4 | 2.016 | 10.38 |
+| EP | L0U1, U5L6 | 2.50" OD × 0.125" tube | 2 | 2.828 | 9.22 |
+| V | U1L1–U5L5 | 1.00" OD × 0.035" tube | 5 | 2.000 / 2.250 / 2.500 | 2.04 |
+| BC | L0L1–L5L6 | 0.4375" diameter rod | 6 | 2.000 | 3.15 |
+| D | U1L2, U2L3, U4L3, U5L4 | 0.25" diameter rod | 4 | 2.828 / 3.010 | 1.00 |
+| **Total** | | | **21** | | **25.80** |
+
+*All sections are aluminum 6061-T6, extruded to ASTM B221 and stocked by [3].*
+
+**Performance against the requirements:**
+
+| Requirement | Limit | Final design | Status |
+|---|---|---|---|
+| Factor of safety, yield | ≥ 2.0 | 2.003 (diagonals) | Met |
+| Factor of safety, buckling | ≥ 2.0 | 2.49 (top chord) | Met |
+| Midspan deflection | ≤ 25 mm | 17.6 mm | Met, 30% margin (with self-weight) |
+| Truss height | 2.0–3.0 m | 2.0–2.5 m | Met |
+| Self-weight | Included | 0.253 kN per truss | Included |
+
+As a final check, the Fusion model reports a mass of 25.71 kg per truss. Its material library uses a density of 2700 kg/m³ rather than the 2710 kg/m³ from [1, Appendix C], and correcting for that difference gives 25.80 kg, matching the results shown by the spreadsheet linked in [Detailed Analysis](#detailed-analysis).
+
 ## Detailed Analysis
 All calculations are linked in the spreadsheet: [Truss-Bridge-Static-Analysis.xlsx]({{ '/assets/Truss-Bridge-Static-Analysis.xlsx' | relative_url }}).
 
-### Free-body Diagrams
+### Free-Body Diagrams
 
 ![Free-body diagram of the full truss]({{ '/assets/images/fbd-truss.jpg' | relative_url }})
-*Figure 3. Free-body diagram of one truss, with supports replaced by reactions.*
+*Figure 4. Free-body diagram of one truss, with supports replaced by reactions.*
 
 ![Free-body diagrams of joints L0, L1, and U1]({{ '/assets/images/fbd-joints.jpg' | relative_url }})
-*Figure 4. Joint free-body diagrams, with all member forces assumed tensile.*
+*Figure 5. Joint free-body diagrams, with all member forces assumed tensile.*
 
 ### Support Reactions
 
-From the free-body diagram in Figure 3, the 15 kN pedestrian load on each truss is applied as joint loads: 2.5 kN at L1–L5 and 1.25 kN at the end joints L0 and L6:
+From the free-body diagram in Figure 4, the 15 kN pedestrian load on each truss is applied as joint loads: 2.5 kN at L1–L5 and 1.25 kN at the end joints L0 and L6:
 
 $$\sum F_x = 0: \quad A_x = 0$$
 
@@ -184,7 +228,7 @@ As expected for a symmetric truss under symmetric loading, the two vertical reac
 
 ### Member Forces
 
-With the reactions known, I worked through the truss joint by joint using the free-body diagrams in Figure 4. I assumed every member was in tension, such that a negative result indicates compression. The direction of each force follows from the joint coordinates; the top-chord member U1U2, for example, rises 0.25 m over its 2 m length.
+With the reactions known, I worked through the truss joint by joint using the free-body diagrams in Figure 5. I assumed every member was in tension, such that a negative result indicates compression. The direction of each force follows from the joint coordinates; the top-chord member U1U2, for example, rises 0.25 m over its 2 m length.
 
 **Joint L0:** Starting at the support, where only two unknown member forces meet:
 
@@ -208,7 +252,7 @@ $$\sum F_y = 0: \quad -0.7071\,F_{L0U1} - F_{U1L1} + 0.1240\,F_{U1U2} - 0.7071\,
 
 $$\Rightarrow\; F_{U1U2} = -8.958\ \text{kN (C)}, \qquad F_{U1L2} = 3.732\ \text{kN (T)}$$
 
-**Method of sections at midspan:** I cut the truss through members U2U3, U2L3, and L2L3 to find the center panel and analyze the left portion as a single body. Taking moments about L3 eliminates two of the three unknowns, since both pass through that point, leaving $F_{U2U3} = -9.070$ kN (C). Moments about U2 give the bottom chord, $F_{L2L3} = 8.889$ kN (T), and vertical equilibrium gives the diagonal, $F_{U2L3} = 0.167$ kN (T).
+**Method of sections at midspan:** I cut the truss through members U2U3, U2L3, and L2L3, just left of midspan, and analyzed the left portion as a single body. Taking moments about L3 eliminates two of the three unknowns, since both pass through that point, leaving $F_{U2U3} = -9.070$ kN (C). Moments about U2 give the bottom chord, $F_{L2L3} = 8.889$ kN (T), and vertical equilibrium gives the diagonal, $F_{U2L3} = 0.167$ kN (T).
 
 **Check against beam theory:** At a large scale, a truss behaves like a beam where the top and bottom chords act as its flanges, and the force in each should equal the bending moment divided by the depth of the truss at that point. At x = 4 m, $M/h = 20.0 / 2.25 = 8.889$ kN, matching the bottom-chord force. At x = 6 m, $M/h = 22.5 / 2.5 = 9.000$ kN, matching the horizontal component of the top-chord force. The two methods agree.
 
@@ -283,9 +327,22 @@ The compression tubes (top chord and end posts) make up about 76% of the total m
 **Self-weight:** The brief requires the trusses' own weight to be included in the final check. Each truss weighs 0.253 kN, about 1.7% of the pedestrian load it carries. Because every result in this analysis scales linearly with load, I added the self-weight to the applied load and scaled the forces, stresses, and deflection accordingly. Every requirement is still met: the midspan deflection rises to 17.62 mm, the minimum buckling factor of safety becomes 2.49, and the diagonals become the governing members at FS<sub>Y</sub> = 2.003. Treating the self-weight as evenly distributed is slightly conservative for most members, since the heaviest members, the end posts, sit near the supports, where their weight has the least effect. The exception is the middle verticals, which carry the top chord's weight and so see slightly more compression than this estimate; they still have FS<sub>b</sub> above 4.
 
 ## Recommendations and Next Steps
+
+This design considers many factors in sizing the trusses, but several steps remain before the bridge could actually be built.
+
+1. **Add margin to the diagonals.** The diagonals finish at a factor of safety of 2.003, just barely above the minimum. Upsizing them from 1/4" to 5/16" rods raises their factor of safety to about 3.1 for roughly 1.1 kg more across both trusses. My design opted for the smaller option to satisfy the goal of minimizing weight, but I would recommend the latter if this bridge were to be made in practice.
+2. **Design the connections.** The analysis assumes ideal pins, which greatly reduced the amount of analysis necessary for my design. In reality, the joints would use plates and bolts or pins, which need their own checks for bolt shear, bearing, and the stress concentration around each hole, where the net section is the weakest.
+3. **Brace the top chord out of plane.** The buckling checks assume each compression member buckles within the plane of its truss. Without lateral bracing between the two trusses, the top chord could buckle sideways over a much longer length. Cross-bracing or rigid floor-beam connections would be necessary to hold it in place.
+4. **Design the deck and floor beams.** The deck, which carries the pedestrian load to the bottom-chord joints, was outside the scope of this project and would add significant weight that the trusses must also carry.
+5. **Check vibration.** Light bridges can be sensitive to the rhythm of walking. As such, I would recommend a check of the bridge's natural frequency against typical frequencies generated by foot traffic.
+
 ## References
 1. F. P. Beer, E. R. Johnston, Jr., J. T. DeWolf, and D. F. Mazurek, *Statics and Mechanics of Materials*, 3rd ed. New York, NY, USA: McGraw Hill, 2020.
 2. T. A. Comp and D. C. Jackson, "Trusses: A study by the Historic American Engineering Record," Historic American Engineering Record, National Park Service, Washington, DC, USA, HAER TI-1, Sheet 2 of 2, 1976. [Online]. Available: https://www.nps.gov/subjects/heritagedocumentation/upload/HAER-Truss-Poster_508.pdf [Accessed: Nov. 30, 2026].
 3. Speedy Metals, "6061-T6 aluminum round tube," product catalog. [Online]. Available: https://speedymetals.com/information/material81.html [Accessed: Dec. 3, 2026].
+4. "Using MathJax on a Github Page?," Stack Overflow, Dec. 2015. [Online]. Available: https://stackoverflow.com/questions/34347818/using-mathjax-on-a-github-page [Accessed: Nov. 29, 2026].
+5. GitHub, Inc., "Basic writing and formatting syntax," *GitHub Docs*, 2026. [Online]. Available: https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax [Accessed: Nov. 29, 2026].
 
 ## Acknowledgements
+
+Thank you to the ENGRD 2020 course staff for the project framework and the analysis methods it builds on. My use of GitHub's Markdown formatting (including MathJax for equation writing) was made possible by several online guides [4],[5]. I verified every result used in the final design by hand using Google Sheets. The spreadsheet is linked in [Detailed Analysis](#detailed-analysis).
