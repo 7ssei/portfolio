@@ -4,7 +4,7 @@ title: Automobile A/C Refrigerant Conversion (R-134a → R-1234yf)
 description: "MAE 2210 Thermodynamics project: redesigning a vapor-compression A/C cycle for a low-GWP refrigerant at the same cooling capacity"
 technologies: [Thermodynamics, Excel]
 featured: true
-image: /assets/images/ac-cycle-schematic.jpg
+image: /assets/images/ac-cycle-hero.jpg
 imagealt: Schematic of a four-component vapor-compression cycle (compressor, condenser, expansion valve, evaporator) with states 1-4 labeled
 ---
 
@@ -12,7 +12,7 @@ imagealt: Schematic of a four-component vapor-compression cycle (compressor, con
 
 Automotive air conditioning is transitioning from R-134a to R-1234yf in order to reduce global-warming risk. In this project I redesigned a car A/C system for R-1234yf while keeping the required cooling service the same: **6.50 kW of evaporator capacity at a 5 °C evaporator and a 50 °C condenser**. I then compared it with the R-134a baseline to see what has to change in the hardware in order to account for the change in fluid.
 
-![Cycle schematic](/assets/images/ac-cycle-schematic.jpg)
+![Cycle schematic]({{ '/assets/images/ac-cycle-schematic.jpg' | relative_url }})
 
 ## Model and assumptions
 
@@ -69,7 +69,7 @@ T<sub>2</sub> = 50 + 5(395.95 − 392.0)/(398.3 − 392.0) = **53.1 °C**
  
 The 0.02 bar difference between 13.023 bar and the tabulated 13 bar is negligible.
 
-![T–s diagram of the R-1234yf cycle showing state 2s inside the saturation dome](/assets/images/ac-ts-diagram.jpg)
+![T–s diagram of the R-1234yf cycle showing state 2s inside the saturation dome]({{ '/assets/images/ac-ts-diagram.jpg' | relative_url }})
 
 ## R-1234yf performance
 
