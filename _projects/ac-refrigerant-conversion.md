@@ -97,7 +97,7 @@ I built the comparison in a spreadsheet: one block of inputs for each refrigeran
 | Condenser heat rejection (kW) | 8.29 | 8.48 | +2.3% |
 | Compressor inlet volume flow (m³/h) | 10.19 | 11.68 | +14.6% |
 
-[R-1234yf Thermo Analysis.xlsx]({{ 'assets/R-1234yf Thermo Analysis.xlsx' | relative_url }})
+[Download the comparison spreadsheet (.xlsx)]({{ '/assets/r1234yf-thermo-analysis.xlsx' | relative_url }})
 
 Discharge enthalpies aren't compared as a percentage because each refrigerant's enthalpy table uses a different reference state.
 
