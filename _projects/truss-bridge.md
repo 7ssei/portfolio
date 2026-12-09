@@ -338,9 +338,9 @@ This design considers many factors in sizing the trusses, but several steps rema
 
 ## References
 1. F. P. Beer, E. R. Johnston, Jr., J. T. DeWolf, and D. F. Mazurek, *Statics and Mechanics of Materials*, 3rd ed. New York, NY, USA: McGraw Hill, 2020.
-2. T. A. Comp and D. C. Jackson, "Trusses: A study by the Historic American Engineering Record," Historic American Engineering Record, National Park Service, Washington, DC, USA, HAER TI-1, Sheet 2 of 2, 1976. [Online]. Available: https://www.nps.gov/subjects/heritagedocumentation/upload/HAER-Truss-Poster_508.pdf [Accessed: Nov. 30, 2026].
-3. Speedy Metals, "6061-T6 aluminum round tube," product catalog. [Online]. Available: https://speedymetals.com/information/material81.html [Accessed: Dec. 3, 2026].
-4. "Using MathJax on a Github Page?," Stack Overflow, Dec. 2015. [Online]. Available: https://stackoverflow.com/questions/34347818/using-mathjax-on-a-github-page [Accessed: Nov. 29, 2026].
+2. T. A. Comp and D. C. Jackson, "Trusses: A study by the Historic American Engineering Record," Historic American Engineering Record, National Park Service, Washington, DC, USA, HAER TI-1, Sheet 2 of 2, 1976. [Online]. Available: https://www.nps.gov/subjects/heritagedocumentation/upload/HAER-Truss-Poster_508.pdf [Accessed: Nov. 25, 2026].
+3. Speedy Metals, "6061-T6 aluminum round tube," product catalog. [Online]. Available: https://speedymetals.com/information/material81.html [Accessed: Nov. 26, 2026].
+4. "Using MathJax on a Github Page?," Stack Overflow, Dec. 2015. [Online]. Available: https://stackoverflow.com/questions/34347818/using-mathjax-on-a-github-page [Accessed: Nov. 27, 2026].
 5. GitHub, Inc., "Basic writing and formatting syntax," *GitHub Docs*, 2026. [Online]. Available: https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax [Accessed: Nov. 29, 2026].
 6. youandvern, "TrussAnalysis: Add semi-parallel roof truss geometry," GitHub repository, commit faa67f2, Jan. 14, 2025. [Online]. Available: https://github.com/youandvern/TrussAnalysis/commit/faa67f2e9c75e36e4560403ae8cca1ec4c30b8df
 7. A. Bhargava, "ADS Python Tutorial-6: Parameter Sweep and Multi-Dimensional Data Plots," YouTube, [Jul. 2, 2025]. [Online Video]. Available: https://www.youtube.com/watch?v=1h2cSYfbs1c
