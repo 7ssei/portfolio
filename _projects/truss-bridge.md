@@ -342,7 +342,14 @@ This design considers many factors in sizing the trusses, but several steps rema
 3. Speedy Metals, "6061-T6 aluminum round tube," product catalog. [Online]. Available: https://speedymetals.com/information/material81.html [Accessed: Dec. 3, 2026].
 4. "Using MathJax on a Github Page?," Stack Overflow, Dec. 2015. [Online]. Available: https://stackoverflow.com/questions/34347818/using-mathjax-on-a-github-page [Accessed: Nov. 29, 2026].
 5. GitHub, Inc., "Basic writing and formatting syntax," *GitHub Docs*, 2026. [Online]. Available: https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax [Accessed: Nov. 29, 2026].
+6. youandvern, "TrussAnalysis: Add semi-parallel roof truss geometry," GitHub repository, commit faa67f2, Jan. 14, 2025. [Online]. Available: https://github.com/youandvern/TrussAnalysis/commit/faa67f2e9c75e36e4560403ae8cca1ec4c30b8df
+7. A. Bhargava, "ADS Python Tutorial-6: Parameter Sweep and Multi-Dimensional Data Plots," YouTube, [Jul. 2, 2025]. [Online Video]. Available: https://www.youtube.com/watch?v=1h2cSYfbs1c
+8. tamaschque, "Writing a Numeric Solver in Python," YouTube, [Feb. 23, 2026]. [Online Video]. Available: https://www.youtube.com/watch?v=M_OOwhA2fY8 
+9. The Industry Portal, "Python Day 168: Writing Data to CSV Files in Python," YouTube, [Aug. 24, 2026]. [Online Video]. Available: https://youtu.be/f7tc4nFPd_8
+10. CodeAltus, "Matplotlib Tutorial 1: Line graphs in Python," YouTube, [Jan. 3, 2022]. [Online Video]. Available: https://youtu.be/9Nkgx06tgac
 
 ## Acknowledgements
 
 Thank you to the ENGRD 2020 course staff for the project framework and the analysis methods it builds on. My use of GitHub's Markdown formatting (including MathJax for equation writing) was made possible by several online guides [4], [5]. I verified every result used in the final design by hand using Google Sheets. The spreadsheet is linked in [Detailed Analysis](#detailed-analysis). Lastly, I used Goodnotes for the hand-drawn diagrams in figures 1, 4, and 5, which allowed for much cleaner drawings.
+
+A majority of my time spent on this project was in developing the parametric Python script, for which I used my knowledge of computing developed through courses I have taken at Cornell (CS 1112, PHYS 1110, and CEE 3102). I also followed several online sources as supplements for where my coding knowledge was lacking. For general approach to writing the script, including the parameter sweep, solver, and truss analysis, I used the cited references in [6], [7], and [8] as guidelines. For outputting CSV files and using matplotlib to create line graphs, I followed informations provided by the links cited in references [8] and [9].
